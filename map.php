@@ -138,6 +138,22 @@ curl_close($ch);
       opacity: 0.9;
     }
 
+    #aqi-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-left: 20px;
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .aqi-badge {
+      font-size: 22px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
     #weather-btn {
       transform: scale(1);
       background-color: rgba(59, 78, 246, 0.05);
@@ -216,6 +232,7 @@ curl_close($ch);
         <select id="city-select" class="weather-select"></select>
       </div>
       <div id="weather-info">Select a city to load weather</div>
+      <div id="aqi-info">Air Quality: —</div>
     </div>
     <button id="weather-btn">weather</button>
     <button id="wind-btn">wind</button>
@@ -266,6 +283,7 @@ curl_close($ch);
     const header = document.getElementById('header');
     const citySelect = document.getElementById('city-select');
     const weatherInfo = document.getElementById('weather-info');
+    const aqiInfo = document.getElementById('aqi-info');
 
     const CITIES = {
       tbilisi: { name: 'Tbilisi', lat: 41.7151, lng: 44.8271 },
@@ -359,6 +377,39 @@ curl_close($ch);
 
     let cityMarker = null;
 
+    function getAqiLabel(aqi) {
+      if (aqi <= 50) return { text: 'Good', color: '#4ade80' };
+      if (aqi <= 100) return { text: 'Moderate', color: '#facc15' };
+      if (aqi <= 150) return { text: 'Sensitive', color: '#fb923c' };
+      if (aqi <= 200) return { text: 'Unhealthy', color: '#f87171' };
+      return { text: 'Very Unhealthy', color: '#c084fc' };
+    }
+
+    async function loadAirQuality(city) {
+      aqiInfo.textContent = 'Loading AQI...';
+      try {
+        const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${city.lat}&longitude=${city.lng}&current=us_aqi,pm2_5,pm10`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('AQI request failed');
+        const data = await res.json();
+        const c = data.current;
+        const aqi = Math.round(c.us_aqi);
+        const status = getAqiLabel(aqi);
+        aqiInfo.innerHTML = `
+          <div class="aqi-badge" style="color: ${status.color}">AQI ${aqi}</div>
+          <div>
+            <div><strong>Air Quality</strong> · ${status.text}</div>
+            <div class="weather-meta">
+              <span>PM2.5: ${c.pm2_5} µg/m³</span>
+              <span>PM10: ${c.pm10} µg/m³</span>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        aqiInfo.textContent = 'AQI unavailable';
+      }
+    }
+
     async function loadWeather() {
       const city = CITIES[citySelect.value];
       if (!city) return;
@@ -368,6 +419,7 @@ curl_close($ch);
         cityMarker = L.marker([city.lat, city.lng]).addTo(map);
       }
       map.flyTo([city.lat, city.lng], 12);
+      loadAirQuality(city);
       weatherInfo.textContent = `Loading ${city.name} across ${WEATHER_APIS.length} APIs...`;
       const results = await Promise.allSettled(WEATHER_APIS.map(api => api.fetchWeather(city)));
       const ok = results.filter(r => r.status === 'fulfilled').map(r => r.value);
