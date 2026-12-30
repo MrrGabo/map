@@ -48,6 +48,7 @@ curl_close($ch);
 
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -59,8 +60,10 @@ curl_close($ch);
   <script src="https://cdn.jsdelivr.net/npm/leaflet-velocity@2.1.4/dist/leaflet-velocity.min.js"></script>
 
   <style>
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      overflow: hidden;
       background-color: #6971a9;
     }
 
@@ -220,6 +223,56 @@ curl_close($ch);
 
     #header.open {
       top: calc(20% + 10px);
+    }
+
+    @media (max-width: 768px) {
+      #weather-tab {
+        top: 0;
+        height: auto;
+        max-height: 65dvh;
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease;
+      }
+
+      #weather-tab.open {
+        transform: translateY(0);
+      }
+
+      .weather-controls {
+        padding: 0;
+      }
+
+      .weather-select {
+        font-size: 16px;
+        padding: 8px 12px;
+      }
+
+      #weather-info {
+        gap: 12px;
+      }
+
+      .weather-temp {
+        font-size: 26px;
+      }
+
+      #aqi-info {
+        padding-left: 0;
+        padding-top: 10px;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        width: 100%;
+      }
+
+      #weather-btn,
+      #wind-btn {
+        font-size: 16px;
+        padding: 10px 16px;
+      }
     }
   </style>
 </head>
@@ -444,13 +497,26 @@ curl_close($ch);
           </div>
         </div>
       `;
+      syncMobileHeaderOffset();
+    }
+
+    function syncMobileHeaderOffset() {
+      if (window.innerWidth <= 768) {
+        header.style.top = weatherTab.classList.contains('open')
+          ? `${weatherTab.offsetHeight + 10}px`
+          : '10px';
+      } else {
+        header.style.top = '';
+      }
     }
 
     citySelect.addEventListener('change', loadWeather);
+    window.addEventListener('resize', syncMobileHeaderOffset);
 
     weatherbutton.addEventListener('click', () => {
       const isOpen = weatherTab.classList.toggle('open');
       header.classList.toggle('open');
+      syncMobileHeaderOffset();
       if (isOpen) loadWeather();
     });
 
