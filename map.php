@@ -293,6 +293,7 @@ curl_close($ch);
 
   <script>
     var map = L.map('map', {
+      attributionControl: false,
       center: [42, 43.6],
       zoom: 7,
       minZoom: 8,
