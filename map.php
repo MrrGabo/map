@@ -361,11 +361,10 @@ curl_close($ch);
       }
     ];
 
-    function median(nums) {
-      const valid = nums.filter(n => Number.isFinite(n)).sort((a, b) => a - b);
+    function average(nums) {
+      const valid = nums.filter(n => Number.isFinite(n));
       if (!valid.length) return null;
-      const mid = Math.floor(valid.length / 2);
-      return valid.length % 2 !== 0 ? valid[mid] : (valid[mid - 1] + valid[mid]) / 2;
+      return valid.reduce((sum, n) => sum + n, 0) / valid.length;
     }
 
     Object.entries(CITIES).forEach(([key, city]) => {
@@ -429,19 +428,19 @@ curl_close($ch);
         return;
       }
 
-      const medTemp = median(ok.map(w => w.temp));
-      const medHumidity = median(ok.map(w => w.humidity));
-      const medWind = median(ok.map(w => w.wind));
+      const avgTemp = average(ok.map(w => w.temp));
+      const avgHumidity = average(ok.map(w => w.humidity));
+      const avgWind = average(ok.map(w => w.wind));
       const sources = ok.map(w => w.source).join(', ');
 
       weatherInfo.innerHTML = `
-        <div class="weather-temp">${Math.round(medTemp)}°C</div>
+        <div class="weather-temp">${Math.round(avgTemp)}°C</div>
         <div>
           <div><strong>${city.name}</strong> · ${ok[0].condition}</div>
           <div class="weather-meta">
-            <span>Humidity: ${Math.round(medHumidity)}%</span>
-            <span>Wind: ${medWind.toFixed(1)} km/h</span>
-            <span>Median of ${ok.length}/${WEATHER_APIS.length} (${sources})</span>
+            <span>Humidity: ${Math.round(avgHumidity)}%</span>
+            <span>Wind: ${avgWind.toFixed(1)} km/h</span>
+            <span>Average of ${ok.length}/${WEATHER_APIS.length} (${sources})</span>
           </div>
         </div>
       `;
