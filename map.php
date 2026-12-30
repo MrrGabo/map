@@ -64,7 +64,7 @@ curl_close($ch);
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background-color: #6971a9;
+      background-color: #0b0d10;
     }
 
     #map {
@@ -85,10 +85,10 @@ curl_close($ch);
       z-index: 1000;
       width: 100%;
       height: 20%;
-      background-color: rgba(15, 23, 42, 0.29);
+      background-color: rgba(10, 12, 16, 0.72);
       backdrop-filter: blur(16px) saturate(180%);
       -webkit-backdrop-filter: blur(16px) saturate(180%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       color: white;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       transition: top 0.3s ease;
@@ -107,8 +107,8 @@ curl_close($ch);
     }
 
     .weather-select {
-      background-color: rgba(255, 255, 255, 0.19);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 12px;
       color: white;
       font-size: 26px;
@@ -118,7 +118,7 @@ curl_close($ch);
     }
 
     .weather-select option {
-      background-color: #1e293b;
+      background-color: #111318;
       color: white;
     }
 
@@ -154,13 +154,13 @@ curl_close($ch);
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 10px;
-      background-color: rgba(255, 255, 255, 0.12);
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
     #weather-btn {
       transform: scale(1);
-      background-color: rgba(59, 78, 246, 0.05);
-      border: 1px solid rgba(44, 52, 68, 0.62);
+      background-color: rgba(10, 12, 16, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       z-index: 1000;
       border-radius: 15px;
@@ -180,14 +180,14 @@ curl_close($ch);
     }
 
     #weather-btn:hover {
-      background-color: rgba(59, 131, 246, 0.3);
+      background-color: rgba(255, 255, 255, 0.14);
       transform: scale(1.02);
     }
 
     #wind-btn {
       transform: scale(1);
-      background-color: rgba(59, 78, 246, 0.05);
-      border: 1px solid rgba(44, 52, 68, 0.62);
+      background-color: rgba(10, 12, 16, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       z-index: 1000;
       border-radius: 15px;
@@ -207,7 +207,7 @@ curl_close($ch);
     }
 
     #wind-btn:hover {
-      background-color: rgba(59, 131, 246, 0.3);
+      background-color: rgba(255, 255, 255, 0.14);
       transform: scale(1.02);
     }
 
